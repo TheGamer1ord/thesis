@@ -1,0 +1,16 @@
+Centralized detector, stage 1 of the thesis.
+Dataset: UNSW-NB15 official training file and official testing file.
+Task: binary. 0 = benign, 1 = attack.
+Encoded feature count: 192.
+
+These two rows are the ceiling for the later federated experiment.
+The federated model should be compared with the neural net row.
+Logistic regression is only the simple baseline.
+
+Quote attack F1 and the false positive rate. Do not lead with accuracy.
+
+logistic regression: attack F1 0.8618, precision 0.8023, recall 0.9308, FPR 0.2810, accuracy 0.8357
+small neural net: attack F1 0.8952, precision 0.8558, recall 0.9385, FPR 0.1938, accuracy 0.8790
+
+Higher attack F1 on this run: small neural net.
+The saved neural net is the last epoch, not the epoch with the best test score.
