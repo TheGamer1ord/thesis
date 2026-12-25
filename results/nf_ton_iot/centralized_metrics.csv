@@ -1,0 +1,3 @@
+model,accuracy,attack_precision,attack_recall,attack_f1,false_positive_rate,true_negative,false_positive,false_negative,true_positive
+logistic regression,1.0,1.0,1.0,1.0,0.0,28810,0,0,51190
+small neural net,0.9999125,0.9999609275792681,0.9999023246727876,0.9999316252673941,6.942034015966679e-05,28808,2,5,51185

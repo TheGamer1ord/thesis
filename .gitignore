@@ -7,3 +7,5 @@ Thumbs.db
 
 # The training script downloads these. They are too large to keep in git.
 data/*.csv
+data/cicids2017/
+data/nf_ton_iot/

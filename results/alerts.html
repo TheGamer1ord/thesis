@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>IDS alert view (stage 1)</title>
+  <style>
+    body { font-family: Georgia, "Times New Roman", serif; background: #f3f1ea; color: #222; margin: 0; }
+    header { background: #3b1f1f; color: #f3f1ea; padding: 18px 28px; }
+    header h1 { margin: 0 0 6px 0; font-size: 22px; }
+    header p { margin: 0; font-size: 14px; max-width: 820px; line-height: 1.4; }
+    main { padding: 18px 28px 40px; }
+    .note { background: #fff6d6; border: 1px solid #e0c36a; padding: 10px 14px; margin-bottom: 18px; }
+    .card { background: white; border: 1px solid #d8d2c4; margin-bottom: 16px; }
+    .banner { background: #a11; color: white; font-weight: bold; padding: 8px 12px; letter-spacing: 0.3px; }
+    .card h2 { font-size: 15px; margin: 12px 12px 4px; }
+    .card p, .card ul, .card table { margin: 0 12px 12px; font-size: 14px; }
+    .match { color: #444; font-style: italic; }
+    .origin { line-height: 1.45; }
+    table { border-collapse: collapse; }
+    th { text-align: left; padding-right: 18px; color: #555; font-weight: normal; }
+    td { padding: 2px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Centralized detector — sample alerts</h1>
+    <p>
+      Neural net on the official UNSW-NB15 test file.
+      Flagged 49,715 of 82,332 flows as attacks.
+      This page shows a few of those alerts, not the whole file.
+    </p>
+  </header>
+  <main>
+    <div class="note">
+      The detector only answers attack vs benign. It does not output an IP address.
+      The official CSV files have no source or destination IP. The family name
+      (DoS, Exploits, …) comes from the dataset label so you can see what the
+      row actually was.
+    </div>
+    
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>CON</td></tr>
+                <tr><th>Duration</th><td>59.932209 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>10200 → 1518</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>13677393 → 65274</td></tr>
+                <tr><th>Rate</th><td>195.50</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>61813</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Exploits family. The flow used tcp, no named application service, connection state CON. An attempt to abuse a hole in a service.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Exploits</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 61.488)</li><li>sloss (push 54.752)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>16.247040 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2978 → 446</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>4017119 → 19178</td></tr>
+                <tr><th>Rate</th><td>210.68</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>61819</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Exploits family. The flow used tcp, no named application service, connection state FIN. An attempt to abuse a hole in a service.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Exploits</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 17.516)</li><li>sloss (push 15.906)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>43.776703 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>5416 → 806</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>7164417 → 34668</td></tr>
+                <tr><th>Rate</th><td>142.11</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>422</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Exploits family. The flow used tcp, no named application service, connection state FIN. An attempt to abuse a hole in a service.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Exploits</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 32.283)</li><li>sloss (push 29.038)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>23.159576 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>1940 → 296</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>2582793 → 12738</td></tr>
+                <tr><th>Rate</th><td>96.50</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>53247</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the DoS family. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Traffic meant to tie up the target (flood / resource soak).</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>DoS</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dttl (push 12.990)</li><li>dpkts (push 11.363)</li><li>sloss (push 10.346)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>55.083427 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>8669 → 1340</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>11631181 → 58598</td></tr>
+                <tr><th>Rate</th><td>181.69</td></tr>
+                <tr><th>Source TTL</th><td>62</td></tr>
+                <tr><th>Row id in test file</th><td>59880</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the DoS family. The flow used tcp, no named application service, connection state FIN. Traffic meant to tie up the target (flood / resource soak).</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>DoS</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 54.187)</li><li>sloss (push 45.180)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>smtp</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>35.181515 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>4144 → 622</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>5487011 → 26990</td></tr>
+                <tr><th>Rate</th><td>135.44</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>447</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the DoS family. The flow used tcp, service &#x27;smtp&#x27;, connection state FIN. Traffic meant to tie up the target (flood / resource soak).</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>DoS</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 24.736)</li><li>sloss (push 22.209)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>18.090841 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2676 → 414</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>3590241 → 18640</td></tr>
+                <tr><th>Rate</th><td>170.75</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>62293</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Generic family. The flow used tcp, no named application service, connection state FIN. Usually a known payload / signature-style attack in this set.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Generic</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 16.204)</li><li>sloss (push 14.304)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>17.236902 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>1600 → 244</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>2161302 → 10502</td></tr>
+                <tr><th>Rate</th><td>106.92</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>55406</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Fuzzers family. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Broken or random input sent to make a program crash.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Fuzzers</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dttl (push 12.990)</li><li>dpkts (push 9.230)</li><li>sloss (push 8.518)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>udp</td></tr>
+                <tr><th>Service</th><td>dns</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000001 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>114 → 0</td></tr>
+                <tr><th>Rate</th><td>1000000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>16820</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Generic family. The flow used udp, service &#x27;dns&#x27;, connection state INT. Usually a known payload / signature-style attack in this set.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Generic</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>ct_src_dport_ltm (push 7.231)</li><li>dload (push 4.734)</li><li>dwin (push 3.838)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>udp</td></tr>
+                <tr><th>Service</th><td>dns</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000001 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>114 → 0</td></tr>
+                <tr><th>Rate</th><td>1000000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>16815</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Generic family. The flow used udp, service &#x27;dns&#x27;, connection state INT. Usually a known payload / signature-style attack in this set.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Generic</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>ct_src_dport_ltm (push 7.231)</li><li>dload (push 4.734)</li><li>dwin (push 3.838)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>ospf</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>REQ</td></tr>
+                <tr><th>Duration</th><td>59.405674 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>70 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>19040 → 0</td></tr>
+                <tr><th>Rate</th><td>1.16</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>9754</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Reconnaissance family. The flow used ospf, no named application service, connection state REQ. Scanning or probing before a later attack.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Reconnaissance</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>ct_state_ttl (push 7.752)</li><li>dload (push 4.734)</li><li>dwin (push 3.838)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>ospf</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>REQ</td></tr>
+                <tr><th>Duration</th><td>59.405674 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>70 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>19040 → 0</td></tr>
+                <tr><th>Rate</th><td>1.16</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>9757</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Reconnaissance family. The flow used ospf, no named application service, connection state REQ. Scanning or probing before a later attack.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Reconnaissance</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>ct_state_ttl (push 7.752)</li><li>dload (push 4.734)</li><li>dwin (push 3.838)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>ospf</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>REQ</td></tr>
+                <tr><th>Duration</th><td>58.422138 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>56 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>15232 → 0</td></tr>
+                <tr><th>Rate</th><td>0.94</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>10805</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Reconnaissance family. The flow used ospf, no named application service, connection state REQ. Scanning or probing before a later attack.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Reconnaissance</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>ct_state_ttl (push 7.752)</li><li>dload (push 4.734)</li><li>dwin (push 3.838)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000006 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>166666.66</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>5221</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Analysis family. The flow used unas, no named application service, connection state INT. Traffic used to inspect a host or a protocol.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Analysis</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000006 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>166666.66</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>5219</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Fuzzers family. The flow used unas, no named application service, connection state INT. Broken or random input sent to make a program crash.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Fuzzers</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>100000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>58579</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Analysis family. The flow used unas, no named application service, connection state INT. Traffic used to inspect a host or a protocol.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Analysis</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>100000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>58584</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Backdoor family. The flow used unas, no named application service, connection state INT. Looks like a hidden way back into a machine.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Backdoor</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>100000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>59997</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Backdoor family. The flow used unas, no named application service, connection state INT. Looks like a hidden way back into a machine.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Backdoor</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>100000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>60073</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Fuzzers family. The flow used unas, no named application service, connection state INT. Broken or random input sent to make a program crash.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Fuzzers</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>100000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>59989</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Analysis family. The flow used unas, no named application service, connection state INT. Traffic used to inspect a host or a protocol.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Analysis</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>unas</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000003 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>200 → 0</td></tr>
+                <tr><th>Rate</th><td>333333.32</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>50071</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Backdoor family. The flow used unas, no named application service, connection state INT. Looks like a hidden way back into a machine.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Backdoor</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">FALSE ALARM (dataset says benign)</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>9.903655 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>224 → 1432</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>10218 → 1925422</td></tr>
+                <tr><th>Rate</th><td>167.11</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>74056</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row is normal traffic. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Dataset label is ordinary traffic.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Normal</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 57.961)</li><li>dmean (push 14.442)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>7.071333 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>112 → 696</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>5090 → 915210</td></tr>
+                <tr><th>Rate</th><td>114.12</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>50680</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Worms family. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Self-spreading attack traffic. Rare in the test file.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Worms</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dpkts (push 27.771)</li><li>dmean (push 14.087)</li><li>dttl (push 12.990)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 100.0% sure</div>
+              <p class="match">FALSE ALARM (dataset says benign)</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>udp</td></tr>
+                <tr><th>Service</th><td>dns</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.253655 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>3 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>158 → 0</td></tr>
+                <tr><th>Rate</th><td>7.88</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>79883</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row is normal traffic. The flow used udp, service &#x27;dns&#x27;, connection state INT. Dataset label is ordinary traffic.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Normal</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>service_dns (push 3.665)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 99.9% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>2.008628 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>38 → 204</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>1988 → 263696</td></tr>
+                <tr><th>Rate</th><td>119.98</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>8891</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Worms family. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Self-spreading attack traffic. Rare in the test file.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Worms</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dmean (push 13.827)</li><li>dttl (push 12.990)</li><li>dpkts (push 7.590)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 99.9% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>http</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>4.235010 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>46 → 236</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>2314 → 308456</td></tr>
+                <tr><th>Rate</th><td>66.35</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>822</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Worms family. The flow used tcp, service &#x27;http&#x27;, connection state FIN. Self-spreading attack traffic. Rare in the test file.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Worms</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dmean (push 13.993)</li><li>dttl (push 12.990)</li><li>dpkts (push 8.902)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 99.7% sure</div>
+              <p class="match">FALSE ALARM (dataset says benign)</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>15.555825 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>132 → 126</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>135610 → 135378</td></tr>
+                <tr><th>Rate</th><td>16.52</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>78880</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row is normal traffic. The flow used tcp, no named application service, connection state FIN. Dataset label is ordinary traffic.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Normal</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dttl (push 12.990)</li><li>dmean (push 11.236)</li><li>dpkts (push 4.390)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 98.4% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>udp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>INT</td></tr>
+                <tr><th>Duration</th><td>0.000004 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>2 → 0</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>142 → 0</td></tr>
+                <tr><th>Rate</th><td>250000.00</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>8798</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Shellcode family. The flow used udp, no named application service, connection state INT. Payload that tries to run a shell on the target.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Shellcode</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dload (push 4.734)</li><li>dwin (push 3.838)</li><li>swin (push 3.179)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 98.1% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>0.240026 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>10 → 6</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>724 → 268</td></tr>
+                <tr><th>Rate</th><td>62.49</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>44875</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Shellcode family. The flow used tcp, no named application service, connection state FIN. Payload that tries to run a shell on the target.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Shellcode</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dttl (push 12.990)</li><li>dload (push 4.681)</li><li>ct_srv_dst (push 1.407)</li></ul>
+            </article>
+            
+            <article class="card">
+              <div class="banner">ATTACK DETECTED &nbsp;·&nbsp; 98.1% sure</div>
+              <p class="match">matches dataset</p>
+              <h2>How this flow looked</h2>
+              <table>
+                <tr><th>Protocol</th><td>tcp</td></tr>
+                <tr><th>Service</th><td>-</td></tr>
+                <tr><th>State</th><td>FIN</td></tr>
+                <tr><th>Duration</th><td>0.179328 s</td></tr>
+                <tr><th>Packets (src → dst)</th><td>10 → 6</td></tr>
+                <tr><th>Bytes (src → dst)</th><td>642 → 268</td></tr>
+                <tr><th>Rate</th><td>83.65</td></tr>
+                <tr><th>Source TTL</th><td>254</td></tr>
+                <tr><th>Row id in test file</th><td>47819</td></tr>
+              </table>
+              <h2>Where it sits in the dataset</h2>
+              <p class="origin">Dataset label: this row belongs to the Shellcode family. The flow used tcp, no named application service, connection state FIN. Payload that tries to run a shell on the target.</p>
+              <p class="family">Attack family (dataset label, not predicted): <b>Shellcode</b></p>
+              <h2>What pushed a linear model the same way</h2>
+              <ul><li>dttl (push 12.990)</li><li>dload (push 4.664)</li><li>ct_srv_dst (push 1.407)</li></ul>
+            </article>
+            
+  </main>
+</body>
+</html>

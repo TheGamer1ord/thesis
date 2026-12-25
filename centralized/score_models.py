@@ -64,7 +64,15 @@ def attack_category_counts(names):
     return pd.Series(names).value_counts().rename_axis("attack_cat").reset_index(name="rows")
 
 
-def save_results(rows, train_counts, test_counts, results_dir, feature_count):
+def save_results(
+    rows,
+    train_counts,
+    test_counts,
+    results_dir,
+    feature_count,
+    dataset_name="UNSW-NB15",
+    split_note="official training file and official testing file",
+):
     """Write the table, the chart, and a short note for the thesis draft."""
     results_dir = Path(results_dir)
     results_dir.mkdir(parents=True, exist_ok=True)
@@ -77,10 +85,10 @@ def save_results(rows, train_counts, test_counts, results_dir, feature_count):
     test_counts.to_csv(results_dir / "attack_cat_counts_test.csv", index=False)
 
     chart_path = results_dir / "model_comparison.png"
-    _plot(table, chart_path)
+    _plot(table, chart_path, dataset_name)
 
     notes_path = results_dir / "centralized_notes.txt"
-    notes_path.write_text(_notes(table, feature_count), encoding="utf-8")
+    notes_path.write_text(_notes(table, feature_count, dataset_name, split_note), encoding="utf-8")
 
     print("Step 4 done. Files written:")
     print(f"  {metrics_path}")
@@ -105,7 +113,7 @@ def _print_row(row):
     )
 
 
-def _plot(table, chart_path):
+def _plot(table, chart_path, dataset_name="UNSW-NB15"):
     """Bar chart of the three numbers that go in the thesis table."""
     metrics = ["attack_precision", "attack_recall", "attack_f1"]
     metric_labels = ["Attack precision", "Attack recall", "Attack F1"]
@@ -132,18 +140,18 @@ def _plot(table, chart_path):
     axis.set_xticks(positions)
     axis.set_xticklabels(metric_labels)
     axis.set_ylim(0, 1.08)
-    axis.set_ylabel("Score on the official test file")
-    axis.set_title("Centralized detector on UNSW-NB15")
+    axis.set_ylabel("Score on the held-out test split")
+    axis.set_title(f"Centralized detector on {dataset_name}")
     axis.legend()
     figure.tight_layout()
     figure.savefig(chart_path, dpi=150)
     plt.close(figure)
 
 
-def _notes(table, feature_count):
+def _notes(table, feature_count, dataset_name="UNSW-NB15", split_note="official training file and official testing file"):
     lines = [
         "Centralized detector, stage 1 of the thesis.",
-        "Dataset: UNSW-NB15 official training file and official testing file.",
+        f"Dataset: {dataset_name}. {split_note}.",
         "Task: binary. 0 = benign, 1 = attack.",
         f"Encoded feature count: {feature_count}.",
         "",

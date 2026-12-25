@@ -1,0 +1,16 @@
+attack_cat,rows
+BENIGN,256961
+DoS Hulk,26111
+PortScan,17980
+DDoS,14440
+DoS GoldenEye,1160
+FTP-Patator,901
+DoS slowloris,672
+SSH-Patator,658
+DoS Slowhttptest,632
+Bot,226
+Web Attack � Brute Force,176
+Web Attack � XSS,76
+Infiltration,4
+Web Attack � Sql Injection,2
+Heartbleed,1

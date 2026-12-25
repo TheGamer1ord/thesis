@@ -1,0 +1,16 @@
+Centralized detector, stage 1 of the thesis.
+Dataset: CICIDS2017. no official split; stratified 80/20, seed 42, sampled to 400000 rows first.
+Task: binary. 0 = benign, 1 = attack.
+Encoded feature count: 77.
+
+These two rows are the ceiling for the later federated experiment.
+The federated model should be compared with the neural net row.
+Logistic regression is only the simple baseline.
+
+Quote attack F1 and the false positive rate. Do not lead with accuracy.
+
+logistic regression: attack F1 0.7935, precision 0.6723, recall 0.9680, FPR 0.1158, accuracy 0.9007
+small neural net: attack F1 0.9076, precision 0.8459, recall 0.9790, FPR 0.0438, accuracy 0.9607
+
+Higher attack F1 on this run: small neural net.
+The saved neural net is the last epoch, not the epoch with the best test score.

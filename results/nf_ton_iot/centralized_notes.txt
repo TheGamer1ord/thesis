@@ -1,0 +1,16 @@
+Centralized detector, stage 1 of the thesis.
+Dataset: NF-ToN-IoT-v2. no official split; stratified 80/20, seed 42, sampled to 400000 rows first.
+Task: binary. 0 = benign, 1 = attack.
+Encoded feature count: 40.
+
+These two rows are the ceiling for the later federated experiment.
+The federated model should be compared with the neural net row.
+Logistic regression is only the simple baseline.
+
+Quote attack F1 and the false positive rate. Do not lead with accuracy.
+
+logistic regression: attack F1 1.0000, precision 1.0000, recall 1.0000, FPR 0.0000, accuracy 1.0000
+small neural net: attack F1 0.9999, precision 1.0000, recall 0.9999, FPR 0.0001, accuracy 0.9999
+
+Higher attack F1 on this run: logistic regression.
+The saved neural net is the last epoch, not the epoch with the best test score.

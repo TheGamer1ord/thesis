@@ -1,0 +1,11 @@
+attack_cat,rows
+Benign,28810
+scanning,17718
+xss,11777
+ddos,9484
+password,5486
+dos,3358
+injection,3224
+backdoor,88
+mitm,40
+ransomware,15

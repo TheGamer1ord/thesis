@@ -1,0 +1,80 @@
+HOW THE FILES CONNECT
+=====================
+
+Each dataset has its OWN download file and its OWN prepare file.
+Training is the SAME for all three, so that part is in run_one_dataset.py
+
+
+UNSW-NB15 (the main one)
+------------------------
+    run_centralized.py
+           |
+           v
+    download_unsw.py          step 1  get the two csv files
+           |
+           v
+    prepare_unsw.py           step 2  clean + scale
+           |
+           v
+    run_one_dataset.py        step 3 + 4
+           |                         |
+           |                         +--> train_logistic.py
+           |                         +--> train_neural_net.py  --> ids_net.py
+           |                         +--> score_models.py
+           v
+    results/                  metrics, chart, saved models
+
+    view_alerts.py            open this AFTER training, makes alerts.html
+
+
+CICIDS2017
+----------
+    run_cicids2017.py
+           |
+           v
+    download_cicids2017.py
+           |
+           v
+    prepare_cicids2017.py     uses scale_features.py and split_helpers.py
+           |
+           v
+    run_one_dataset.py        SAME training as UNSW
+           |
+           v
+    results/cicids2017/
+
+
+NF-ToN-IoT-v2
+-------------
+    run_ton_iot.py
+           |
+           v
+    download_ton_iot.py
+           |
+           v
+    prepare_ton_iot.py        also uses scale_features.py
+           |
+           v
+    run_one_dataset.py
+           |
+           v
+    results/nf_ton_iot/
+
+
+Shared little files (dont run these by themselves)
+--------------------------------------------------
+    folder_paths.py      where data/ and results/ are
+    download_file.py     actually downloads one url
+    scale_features.py    StandardScaler for numeric-only datasets
+    split_helpers.py     80/20 split, sampling, drop IP columns
+
+
+HOW TO RUN
+----------
+from the thesis folder:
+
+    .venv\Scripts\activate
+    python centralized\run_centralized.py      # UNSW-NB15
+    python centralized\run_cicids2017.py       # CICIDS2017
+    python centralized\run_ton_iot.py          # ToN-IoT
+    python centralized\view_alerts.py          # html alerts for UNSW
