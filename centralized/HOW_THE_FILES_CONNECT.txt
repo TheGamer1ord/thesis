@@ -78,3 +78,4 @@ from the thesis folder:
     python centralized\run_cicids2017.py       # CICIDS2017
     python centralized\run_ton_iot.py          # ToN-IoT
     python centralized\view_alerts.py          # html alerts for UNSW
+    python demo\run_demo.py                    # live replay page (not wifi)

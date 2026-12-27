@@ -1,0 +1,64 @@
+HOW THE LIVE DEMO WORKS
+=======================
+
+Explain it like this:
+
+  Ten schools each have a notebook of internet "homework".
+  They will not send the notebooks to one big teacher.
+  They each teach a tiny brain, then send ONLY the brain notes.
+
+  For the SHOW we do not plug into real wifi.
+  We already taught one brain on the full notebook (the ceiling).
+  The judge sees the brain RUN: Ask the model, two numbers
+  come out, then Check the notebook. Sometimes it is wrong.
+
+  The cheating story (not live numbers yet):
+  Three schools erase "this is an exploit" and write "this is fine".
+  If we just mix the brains, the shared brain can forget exploits.
+  If the teacher throws away weird notes, it may remember.
+
+  We do not invent the cheating scores. That chart stays empty
+  until the federated experiment writes a csv.
+
+
+FILES
+-----
+    run_demo.py          start here
+    brain.py             Ask the model = one real forward pass
+    pick_demo_flows.py   pick a short mix of test rows
+    write_demo_page.py   build results/demo.html
+
+
+HOW TO RUN
+----------
+from the thesis folder:
+
+    .venv\Scripts\activate
+    python demo\run_demo.py
+
+A browser should open. Leave the black window open.
+Press Ctrl+C in that window when you are done.
+
+If the browser does not open, go to:
+
+    results\demo.html
+
+USB backup is a frozen page. Ask the model will not run there.
+For the judge, keep python demo\run_demo.py open.
+
+
+WHAT THE PAGE CAN HONESTLY SHOW
+-------------------------------
+  - a real forward pass on an official TEST row (Ask the model)
+  - P(benign) and P(attack) printed in the black window too
+  - then the dataset family after Check the notebook
+  - MATCH / MISS / FALSE ALARM
+  - ten pretend site desks (the csv has no IP addresses)
+
+
+WHAT IT CANNOT SHOW
+-------------------
+  - live campus wifi or a hacker in the room
+  - a source IP
+  - federated F1 numbers, until we actually run that experiment
+  - that the model is never wrong (FPR on UNSW is about 0.19)
